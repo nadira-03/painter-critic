@@ -6,13 +6,10 @@ request as an inline_data image Part.
 """
 import asyncio
 import io
-
 from google.adk.agents import LlmAgent
 from google.genai import types
 from PIL import Image, ImageDraw
-
 from common import make_model, run_once
-
 
 def make_test_image() -> bytes:
     img = Image.new("RGB", (200, 200), "white")
@@ -23,7 +20,6 @@ def make_test_image() -> bytes:
     buf = io.BytesIO()
     img.save(buf, format="PNG")
     return buf.getvalue()
-
 
 def inject_image(callback_context, llm_request):
     png = make_test_image()
@@ -36,8 +32,7 @@ def inject_image(callback_context, llm_request):
             ],
         )
     )
-    return None  # None = continue with the (modified) request
-
+    return None
 
 agent = LlmAgent(
     name="vision_agent",

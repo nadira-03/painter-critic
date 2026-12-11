@@ -1,10 +1,7 @@
 """Test 2: does Gemma call tools correctly through LiteLLM?"""
 import asyncio
-
 from google.adk.agents import LlmAgent
-
 from common import make_model, run_once
-
 
 def draw_rectangle(x0: int, y0: int, x1: int, y1: int, color: str) -> dict:
     """Draw a filled rectangle on the 200x200 canvas.
@@ -18,7 +15,6 @@ def draw_rectangle(x0: int, y0: int, x1: int, y1: int, color: str) -> dict:
     """
     print(f"   >> tool ran: rectangle ({x0},{y0})-({x1},{y1}) in {color}")
     return {"status": "ok"}
-
 
 agent = LlmAgent(
     name="tool_agent",

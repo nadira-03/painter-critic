@@ -1,8 +1,6 @@
 """Test 1: can an ADK LlmAgent talk to the Lehmus Gemma model at all?"""
 import asyncio
-
 from google.adk.agents import LlmAgent
-
 from common import make_model, run_once
 
 agent = LlmAgent(
