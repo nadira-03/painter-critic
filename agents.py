@@ -1,12 +1,10 @@
 """Painter and Critic agents, their callbacks, and the LoopAgent that runs the rounds."""
 import os
-
 from dotenv import load_dotenv
 from google.adk.agents import LlmAgent, LoopAgent
 from google.adk.models.lite_llm import LiteLlm
 from google.adk.tools import exit_loop
 from google.genai import types
-
 from canvas import CANVAS, MAX_TOOL_CALLS_PER_ROUND, OUTPUT_DIR, PAINTER_TOOLS, reject_round
 
 load_dotenv()

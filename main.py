@@ -7,13 +7,10 @@ import asyncio
 import glob
 import os
 import warnings
-
 warnings.filterwarnings("ignore", category=DeprecationWarning)
-
 from google.adk.agents.run_config import RunConfig
 from google.adk.runners import InMemoryRunner
 from google.genai import types
-
 from agents import MAX_ROUNDS, SUBJECT, root_agent
 from canvas import CANVAS, OUTPUT_DIR
 

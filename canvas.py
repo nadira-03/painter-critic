@@ -7,7 +7,6 @@ the next image that the callbacks show to the model.
 import io
 import os
 import shutil
-
 from google.adk.tools import ToolContext
 from PIL import Image, ImageColor, ImageDraw
 
@@ -16,7 +15,6 @@ SIZE = 200
 VIEW_SCALE = 2
 GRID_STEP = 25
 MAX_TOOL_CALLS_PER_ROUND = 15
-
 
 class Canvas:
     def __init__(self, size: int = SIZE, background: str = "white"):
@@ -110,7 +108,6 @@ def fill_background(color: str, tool_context: ToolContext) -> dict:
         return _bad_color(color)
     ImageDraw.Draw(CANVAS.image).rectangle([0, 0, SIZE - 1, SIZE - 1], fill=rgb)
     return {"status": "ok", "drew": f"whole canvas filled with {color}"}
-
 
 def draw_rectangle(x0: int, y0: int, x1: int, y1: int, color: str,
                    tool_context: ToolContext) -> dict:
@@ -220,7 +217,6 @@ def draw_line(x0: int, y0: int, x1: int, y1: int, width: int, color: str,
         [(_c(x0), _c(y0)), (_c(x1), _c(y1))], fill=rgb, width=w
     )
     return {"status": "ok", "drew": f"{color} line ({x0},{y0})-({x1},{y1}) width {w}"}
-
 
 PAINTER_TOOLS = [fill_background, draw_rectangle, draw_circle, draw_ellipse,
                  draw_triangle, draw_line]
